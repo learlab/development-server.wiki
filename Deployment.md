@@ -29,6 +29,13 @@ We followed the [getting started](https://microk8s.io/docs/getting-started) guid
 
 `sudo usermod -a -G microk8s $USER`
 
+Move the Kube config to a shared location:  
+`sudo mkdir /srv/jupyter/.kube'
+`microk8s kubectl config view --raw > /srv/jupyter/.kube/config`
+
+## Make sure to add that to PATH:  
+`export KUBECONFIG=/srv/jupyter/.kube/config`
+
 `sudo chown -f -R $USER ~/.kube`
 
 `su - $USER`
@@ -36,6 +43,8 @@ We followed the [getting started](https://microk8s.io/docs/getting-started) guid
 `microk8s enable dns storage helm3 gpu`
 
 `sudo reboot`
+
+4. Install Microk8s Addons
 
 `microk8s enable metallb:10.0.0.100-10.0.0.200`
 
@@ -52,25 +61,26 @@ We had to install iscsi before it could be enabled:
 
 `microk8s.kubectl apply -f /srv/jupyter/local-storage-dir.yaml`
 
-4. Install helm
+5. Install helm
 
 `curl https://raw.githubusercontent.com/helm/helm/HEAD/scripts/get-helm-3 | bash`
 
 We also installed git
 `sudo apt-get install git`
 
-5. Install JupyterHub
+6. Install JupyterHub
 
 `helm repo add jupyterhub https://jupyterhub.github.io/helm-chart/`
 
 `helm repo update`
 
-We moved the kube config to `/srv/jupyter/.kube/config`. Make sure to add that to PATH:  
-`export KUBECONFIG=/srv/jupyter/.kube/config`
-
+We install with the following command:  
 `helm upgrade --cleanup-on-fail --install jhub jupyterhub/jupyterhub --namespace jhub --create-namespace --values config.yaml`
+
+## Command to update JupyterHub deployment
 `helm upgrade --cleanup-on-fail --install jhub jupyterhub/jupyterhub --namespace jhub --values /srv/jupyter/config.yaml`
 
 Set jhub to be the default namespace for microk8s kubectl commands:  
 `microk8s kubectl config set-context microk8s --namespace jhub`
 
+7. Configure Ingress Service
