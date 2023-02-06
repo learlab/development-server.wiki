@@ -33,7 +33,11 @@ We followed the [getting started](https://microk8s.io/docs/getting-started) guid
 
 `su - $USER`
 
-`microk8s enable dns storage helm3 gpu
+`microk8s enable dns storage helm3 gpu`
 
 `sudo reboot`
+
+`microk8s enable metallb:10.0.0.100-10.0.0.200`
+
+`sudo systemctl enable iscsid.service`
 
