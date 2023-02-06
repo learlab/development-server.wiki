@@ -10,4 +10,17 @@
 
 `sudo rm /swapfile`
 
-2. Prepare for CUDA installation.
+2. Follow NVIDIA's directions for CUDA installation.
+[NVIDIA's directions](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/) at time of deployment.
+
+We downloaded the Debian package locally and installed it.
+
+Add the following to PATH:
+`export PATH=/usr/local/cuda-12.0/bin${PATH:+:${PATH}}`
+
+3. Install MicroK8s
+We followed the [getting started](https://microk8s.io/docs/getting-started) guide.
+`sudo snap install microk8s --classic --channel=1.26`
+`sudo usermod -a -G microk8s $USER`
+`sudo chown -f -R $USER ~/.kube`
+`su - $USER`
