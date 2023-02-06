@@ -65,10 +65,11 @@ We also installed git
 
 `helm repo update`
 
-We had to copy the kubectl config to the current user's home directory to make it discoverable for helm:  
-`kubectl config view --raw >~/.kube/config`
+We moved the kube config to `/srv/jupyter/.kube/config`. Make sure to add that to PATH:  
+`export KUBECONFIG=/srv/jupyter/.kube/config`
 
 `helm upgrade --cleanup-on-fail --install jhub jupyterhub/jupyterhub --namespace jhub --create-namespace --values config.yaml`
+`helm upgrade --cleanup-on-fail --install jhub jupyterhub/jupyterhub --namespace jhub --values /srv/jupyter/config.yaml`
 
 Set jhub to be the default namespace for microk8s kubectl commands:  
 `microk8s kubectl config set-context microk8s --namespace jhub`
