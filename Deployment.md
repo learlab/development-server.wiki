@@ -69,3 +69,7 @@ We had to copy the kubectl config to the current user's home directory to make i
 `kubectl config view --raw >~/.kube/config`
 
 `helm upgrade --cleanup-on-fail --install jhub jupyterhub/jupyterhub --namespace jhub --create-namespace --values config.yaml`
+
+Set jhub to be the default namespace for microk8s kubectl commands:  
+`microk8s kubectl config set-context microk8s --namespace jhub`
+
