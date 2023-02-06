@@ -1,4 +1,5 @@
-1. Disable power management features and remove swapfile. [Recommended](https://www.delltechnologies.com/asset/de-ch/products/workstations/briefs-summaries/data-science-workstation-install-guide-lowres.pdf) by Dell for data science workstations.
+## Disable power management features and remove swapfile.  
+[Recommended](https://www.delltechnologies.com/asset/de-ch/products/workstations/briefs-summaries/data-science-workstation-install-guide-lowres.pdf) by Dell for data science workstations.
 
 `/usr/bin/gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-timeout 0`
 
@@ -12,7 +13,7 @@
 
 We set a MOK password because secure boot was enabled at the time. We also disabled secure boot.
 
-2. Follow NVIDIA's directions for CUDA installation.
+## Follow NVIDIA's directions for CUDA installation.
 
 [NVIDIA's directions](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/) at time of deployment.
 
@@ -21,7 +22,7 @@ We downloaded the Debian package locally and installed it.
 Add the following to PATH:
 `export PATH=/usr/local/cuda-12.0/bin${PATH:+:${PATH}}`
 
-3. Install MicroK8s
+## Install MicroK8s
 
 We followed the [getting started](https://microk8s.io/docs/getting-started) guide.
 
@@ -33,7 +34,7 @@ Move the Kube config to a shared location:
 `sudo mkdir /srv/jupyter/.kube'
 `microk8s kubectl config view --raw > /srv/jupyter/.kube/config`
 
-## Make sure to add that to PATH:  
+### Make sure to add that to PATH:  
 `export KUBECONFIG=/srv/jupyter/.kube/config`
 
 `sudo chown -f -R $USER ~/.kube`
@@ -44,7 +45,7 @@ Move the Kube config to a shared location:
 
 `sudo reboot`
 
-4. Install Microk8s Addons
+## Install Microk8s Addons
 
 `microk8s enable metallb:10.0.0.100-10.0.0.200`
 
@@ -61,14 +62,14 @@ We had to install iscsi before it could be enabled:
 
 `microk8s.kubectl apply -f /srv/jupyter/local-storage-dir.yaml`
 
-5. Install helm
+## Install helm
 
 `curl https://raw.githubusercontent.com/helm/helm/HEAD/scripts/get-helm-3 | bash`
 
 We also installed git
 `sudo apt-get install git`
 
-6. Install JupyterHub
+## Install JupyterHub
 
 `helm repo add jupyterhub https://jupyterhub.github.io/helm-chart/`
 
@@ -77,10 +78,10 @@ We also installed git
 We install with the following command:  
 `helm upgrade --cleanup-on-fail --install jhub jupyterhub/jupyterhub --namespace jhub --create-namespace --values config.yaml`
 
-## Command to update JupyterHub deployment
+### Command to update JupyterHub deployment
 `helm upgrade --cleanup-on-fail --install jhub jupyterhub/jupyterhub --namespace jhub --values /srv/jupyter/config.yaml`
 
 Set jhub to be the default namespace for microk8s kubectl commands:  
 `microk8s kubectl config set-context microk8s --namespace jhub`
 
-7. Configure Ingress Service
+## Configure Ingress Service
