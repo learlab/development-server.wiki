@@ -44,7 +44,12 @@ We had to install iscsi before it could be enabled:
 
 `sudo systemctl enable iscsid.service`
 
+`microk8s enable community`
+
 `microk8s enable openebs`
 
+`sudo nano /srv/jupyter/local-storage-dir.yaml`
+
+`microk8s.kubectl apply -f /srv/jupyter/local-storage-dir.yaml`
 
 
