@@ -39,5 +39,12 @@ We followed the [getting started](https://microk8s.io/docs/getting-started) guid
 
 `microk8s enable metallb:10.0.0.100-10.0.0.200`
 
+We had to install iscsi before it could be enabled:  
+`sudo apt install open-iscsi`
+
 `sudo systemctl enable iscsid.service`
+
+`microk8s enable openebs`
+
+
 
