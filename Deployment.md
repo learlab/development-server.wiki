@@ -52,4 +52,20 @@ We had to install iscsi before it could be enabled:
 
 `microk8s.kubectl apply -f /srv/jupyter/local-storage-dir.yaml`
 
+4. Install helm
 
+`curl https://raw.githubusercontent.com/helm/helm/HEAD/scripts/get-helm-3 | bash`
+
+We also installed git
+`sudo apt-get install git`
+
+5. Install JupyterHub
+
+`helm repo add jupyterhub https://jupyterhub.github.io/helm-chart/`
+
+`helm repo update`
+
+We had to copy the kubectl config to the current user's home directory to make it discoverable for helm:  
+`kubectl config view --raw >~/.kube/config`
+
+`helm upgrade --cleanup-on-fail --install jhub jupyterhub/jupyterhub --namespace jhub --create-namespace --values config.yaml`
