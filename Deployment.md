@@ -78,10 +78,10 @@ We also installed git
 We install with the following command:  
 `helm upgrade --cleanup-on-fail --install jhub jupyterhub/jupyterhub --namespace jhub --create-namespace --values config.yaml`
 
-### Command to update JupyterHub deployment
-`helm upgrade --cleanup-on-fail --install jhub jupyterhub/jupyterhub --namespace jhub --values /srv/jupyter/config.yaml`
-
 Set jhub to be the default namespace for microk8s kubectl commands:  
 `microk8s kubectl config set-context microk8s --namespace jhub`
+
+### Command to update JupyterHub deployment
+`helm upgrade --cleanup-on-fail jhub jupyterhub/jupyterhub --values /srv/jupyter/config.yaml`
 
 ## Configure Ingress Service
