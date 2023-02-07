@@ -86,3 +86,7 @@ Set jhub to be the default namespace for microk8s kubectl commands:
 
 ## Configure Ingress Service
 `helm upgrade --install ingress-nginx ingress-nginx --repo https://kubernetes.github.io/ingress-nginx --namespace jhub --create-namespace`
+
+## Configure Networking
+`sudo ufw enable`
+`sudo ufw allow 22`
