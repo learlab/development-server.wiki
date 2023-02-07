@@ -107,5 +107,9 @@ Set jhub to be the default namespace for microk8s kubectl commands:
 
 
 ## Configure Networking
-`sudo ufw enable`
+`sudo ufw enable`  
 `sudo ufw allow 22`
+
+# Configure Storage Claims
+TODO
+
