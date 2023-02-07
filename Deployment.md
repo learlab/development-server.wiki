@@ -85,3 +85,6 @@ Set jhub to be the default namespace for microk8s kubectl commands:
 `helm upgrade --cleanup-on-fail jhub jupyterhub/jupyterhub --values /srv/jupyter/config.yaml`
 
 ## Configure Ingress Service
+`helm upgrade --install ingress-nginx ingress-nginx \
+`  --repo https://kubernetes.github.io/ingress-nginx \
+`  --namespace ingress-nginx --create-namespace
