@@ -47,18 +47,35 @@ Move the Kube config to a shared location:
 
 ## Install Microk8s Addons
 
-`microk8s enable metallb:10.0.0.100-10.0.0.200`
-
 We had to install iscsi before it could be enabled:  
 `sudo apt install open-iscsi`
 
 `sudo systemctl enable iscsid.service`
+
+## Follow Instructions for metallb
+[Instructions](https://microk8s.io/docs/addon-metallb)
+`microk8s enable metallb`
 
 `microk8s enable community`
 
 `microk8s enable openebs`
 
 `microk8s enable ingress`
+
+```yaml
+addresspool.yaml
+---
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: custom-addresspool
+  namespace: metallb-system
+spec: 
+  addresses:
+  - 192.168.1.1-192.168.1.100
+```
+
+`microk8s kubectl apply -f addresspool.yaml`
 
 `sudo nano /srv/jupyter/local-storage-dir.yaml`
 
@@ -87,7 +104,7 @@ Set jhub to be the default namespace for microk8s kubectl commands:
 `helm upgrade --cleanup-on-fail jhub jupyterhub/jupyterhub --values /srv/jupyter/config.yaml`
 
 ## Configure Ingress Service
-`helm upgrade --install ingress-nginx ingress-nginx --repo https://kubernetes.github.io/ingress-nginx --namespace jhub --create-namespace`
+
 
 ## Configure Networking
 `sudo ufw enable`
