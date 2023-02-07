@@ -58,6 +58,8 @@ We had to install iscsi before it could be enabled:
 
 `microk8s enable openebs`
 
+`microk8s enable ingress`
+
 `sudo nano /srv/jupyter/local-storage-dir.yaml`
 
 `microk8s.kubectl apply -f /srv/jupyter/local-storage-dir.yaml`
