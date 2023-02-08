@@ -1,5 +1,7 @@
 Welcome to the Learlab development server wiki!
 
+![image](https://user-images.githubusercontent.com/55119338/217644654-c6f705d4-2176-41b9-b440-9fce5ad659e0.png)
+
 # Getting Started
 We have prepared a guide to help you get started using the server: [How to use the server](usage).
 
