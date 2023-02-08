@@ -18,7 +18,7 @@ Anyone can create an account, but an admin will need to activate the account onc
 Standard - use this for JupyterLab.
 RStudio - use this for RStudio.
 * The RStudio interface does not provide a button to get back to JupyterHub.
-* You can always use this URL if you need to switch to a different instance: http://as-alesl-nlp.dyn.gsu.edu:31151/hub/home
+* You can always use this URL if you need to switch to a different instance: [http://selnx-47ymrt3.vuds.vanderbilt.edu](http://selnx-47ymrt3.vuds.vanderbilt.edu)
 GPU - use this if you need a GPU.
 * There are three GPUs
 * Please remember to stop your server when you are done using CUDA:
