@@ -50,31 +50,26 @@ Rather than the usual (conda activate MY_ENV_NAME), you will need to run source 
 `source activate MY_ENV_NAME`	
 
 While possible, it is not simple to persist system installations across sessions (anything you install using sudo apt-get). You can check if a Conda package exists for your software. If there is a need for a package that must be installed with apt-get, please contact a server administrator. They will likely want to update the Docker image to include your required system package, which will then be available to all users.
-Custom Python Modules/Scripts
-Some users have written Python scripts that are shared in ~/shared/scripts/
 
+## Custom Python Modules/Scripts
+Some users have written Python scripts that are shared in ~/active-projects/scripts/
 
-To use these scripts, first ensure that build-tools was installed. You can run conda install conda-build. 
+To use these scripts, first ensure that build-tools was installed. You can run `conda install conda-build`. 
 
+Then, run `conda-develop ~/shared/scripts/MODULE_NAME` from within a Conda environment and you will be able to import that module from within the Conda environment where it was installed.
 
-Then, run conda-develop ~/shared/scripts/MODULE_NAME from within a Conda environment and you will be able to import that module from within the Conda environment where it was installed.
-File System
+## File System
 The file system is accessible through your Jupyter server.
 
-
-When you login, you will have a personal, persistent filesystem. You will also have “shared” and “long_term_storage” directories.
-
+When you login, you will have a personal, persistent filesystem. You will also have “active-projects” and “project-archive” directories.
 
 * Use your home folder for active projects. This appears as / in the JupyterLab interface, but the full path is /home/jovyan/work/. It is limited to 50GiB.
 
+* Use /home/jovyan/work/active-projects/ for collaborative projects and shared resources. Use descriptive names! Limited to 3,700GiB shared between everyone.
 
-* Use /home/jovyan/work/shared/ for collaborative projects and shared resources. Any large datasets that other people might use can go here. Use descriptive names. Limited to 1,000GiB shared between everyone.
+* Use the /home/jovyan/work/long_term_storage/ folder for inactive/completed projects. Any large datasets that other people might use can go here. This is 3,700GiB shared between everyone. Use descriptive names.
 
-
-* Use the /home/jovyan/work/long_term_storage/ folder for inactive/completed projects. This is 3.4TiB shared between everyone. Use descriptive names.
-
-
-Proposed file structure when moving projects into long_term_storage is the following:
+### Proposed file structure when moving projects into long_term_storage is the following:
 * ISO_8601_project_name
 “Project” can be a specific set of research questions pertaining to a single manuscript, but it might also be a dataset or narrow line of inquiry that could lead to multiple manuscripts. Use descriptive filenames.
    * ISO date format should reflect the time that the folder was moved to long-term storage, expressed as YYYY_MM_DD
@@ -93,45 +88,40 @@ Proposed file structure when moving projects into long_term_storage is the follo
       * documentation of source code
       * files related to manuscripts
 
+# THERE IS NO BACK UP!
 
-THERE IS NO BACK UP. Please be sure to backup all your important files to the cloud and/or your personal computer on a regular basis.
-Version Control
+Please be sure to backup all your important files to the cloud and/or your personal computer on a regular basis.
+
+## Version Control
 Your JupyterLab instance comes with a Git extension and Github CLI installed. But first, you will need to link the JupyterLab instance to a Github account.
 
-
 From within Jupyter, open a terminal and run.
-gh auth login
+`gh auth login`
 	
-
 Follow the prompts, as shown below. You will need to manually open https://github.com/login/device and paste the one-time code.
   
-
 You can use the graphic interface for Git that has been pre-installed to JupyterHub, or you can continue to use the CLI. I find that the GUI is a nice reminder to make frequent commits. 
-
 
 Additional Tips:
 * Set the default branch to “main” instead of “master”:
    * git config --global init.defaultBranch main
 * You should probably change the “simplestaging” value to “true” in the Git extension settings.
 
-
-Appendix
-Example Environment
+# Appendix
+## Example Environment
 These are the commands I would use to create a basic, GPU-powered NLP environment called “spacy-cuda”. This is more-or-less equivalent to the base environment that is available without any configuration. Tested 07-10-2022.
 
-
-conda create -n spacy-cuda ipykernel spacy
-conda activate spacy-cuda
-conda install pytorch cudatoolkit=11.6 -c pytorch -c conda-forge
-conda install cupy
-python -m spacy download en_core_web_trf
-	
+`conda create -n spacy-cuda ipykernel spacy`
+`conda activate spacy-cuda`
+`conda install pytorch cudatoolkit=11.6 -c pytorch -c conda-forge`
+`conda install cupy`
+`python -m spacy download en_core_web_trf`
 
 The logic here is basically to let PyTorch, through its pytorch conda channel, handle the extremely error-prone cudatoolkit installation. Only once cuda has been installed do we install cupy, which is a dependency of spacy-transformers. Then, we download a transformer-based spaCy model. spaCy will quietly use pip to install remaining dependencies, such as Huggingface Transformers.
 
 
-Running a Webapp from Jupyterhub
+## Running a Webapp from Jupyterhub
 Thanks to jupyter-server-proxy, you can run webapps from within JupyterHub. These webapps will be made available at BASE_URL/user/USERNAME/proxy/PORT/
 
 
-For example, Streamlit will by default listen on port 8105. A user (JUPYTERHUB_USERNAME) can access a running Streamlit app at http://as-alesl-nlp.dyn.gsu.edu:31151/user/JUPYTERHUB_USERNAME/proxy/8501/
+For example, Streamlit will by default listen on port 8501. A user (JUPYTERHUB_USERNAME) can access a running Streamlit app at http://as-alesl-nlp.dyn.gsu.edu:31151/user/JUPYTERHUB_USERNAME/proxy/8501/
