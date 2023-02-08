@@ -41,26 +41,23 @@ Move the Kube config to a shared location:
 
 `su - $USER`
 
-`microk8s enable dns storage helm3 gpu`
+## Install Microk8s Addons
+
+`microk8s enable dns storage helm3 gpu ingress metallb`
+
+`microk8s enable community`
+
+`microk8s enable openebs`
 
 `sudo reboot`
-
-## Install Microk8s Addons
 
 We had to install iscsi before it could be enabled:  
 `sudo apt install open-iscsi`
 
 `sudo systemctl enable iscsid.service`
 
-## Follow Instructions for metallb
+## Configure metallb with ingress service
 [Instructions](https://microk8s.io/docs/addon-metallb)
-`microk8s enable metallb`
-
-`microk8s enable community`
-
-`microk8s enable openebs`
-
-`microk8s enable ingress`
 
 ```yaml
 addresspool.yaml
@@ -77,9 +74,14 @@ spec:
 
 `microk8s kubectl apply -f addresspool.yaml`
 
+## Configure Volume Claims
 `sudo nano /srv/jupyter/local-storage-dir.yaml`
 
 `microk8s.kubectl apply -f /srv/jupyter/local-storage-dir.yaml`
+
+`microk8s.kubectl apply -f /srv/jupyter/active-projects.yaml`
+
+`microk8s.kubectl apply -f /srv/jupyter/project-archive.yaml`
 
 ## Install helm
 
@@ -103,13 +105,9 @@ Set jhub to be the default namespace for microk8s kubectl commands:
 ### Command to update JupyterHub deployment
 `helm upgrade --cleanup-on-fail jhub jupyterhub/jupyterhub --values /srv/jupyter/config.yaml`
 
-## Configure Ingress Service
-
-
 ## Configure Networking
+
+### Allow SSH
 `sudo ufw enable`  
 `sudo ufw allow 22`
-
-# Configure Storage Claims
-TODO
 
