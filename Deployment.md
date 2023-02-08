@@ -20,6 +20,7 @@ Make sure secure boot is disabled.
 We downloaded the Debian package locally and installed it.
 
 Add the following to PATH:
+
 `export PATH=/usr/local/cuda-12.0/bin${PATH:+:${PATH}}`
 
 ## Install MicroK8s
