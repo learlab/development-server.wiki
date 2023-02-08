@@ -29,19 +29,15 @@ We followed the [getting started](https://microk8s.io/docs/getting-started) guid
 `sudo snap install microk8s --classic --channel=1.26`
 
 `sudo usermod -a -G microk8s $USER`
+`su $USER`
 
 Move the Kube config to a shared location:  
-
 `sudo mkdir /srv/jupyter/.kube`
-
 `microk8s kubectl config view --raw > /srv/jupyter/.kube/config`
+`sudo chown -R $USER:microk8s /srv/jupyter`
 
 ### Make sure to add that to PATH:  
 `export KUBECONFIG=/srv/jupyter/.kube/config`
-
-`sudo chown -f -R $USER ~/.kube`
-
-`su - $USER`
 
 ## Install Microk8s Addons
 
