@@ -1,4 +1,6 @@
 ## Disable power management features and remove swapfile.  
+Make sure secure boot is disabled.
+
 [Recommended](https://www.delltechnologies.com/asset/de-ch/products/workstations/briefs-summaries/data-science-workstation-install-guide-lowres.pdf) by Dell for data science workstations.
 
 `/usr/bin/gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-timeout 0`
@@ -10,8 +12,6 @@
 `sudo sed -i ′/^\/swapfile/d′ /etc/fstab`
 
 `sudo rm /swapfile`
-
-We set a MOK password because secure boot was enabled at the time. We also disabled secure boot.
 
 ## Follow NVIDIA's directions for CUDA installation.
 
@@ -47,38 +47,25 @@ Move the Kube config to a shared location:
 
 `microk8s enable dns storage helm3 gpu ingress metallb`
 
-`microk8s enable community`
-
-`microk8s enable openebs`
-
 `sudo reboot`
 
+## Configure dynamic volume provisioning
 We had to install iscsi before it could be enabled:  
 `sudo apt install open-iscsi`
 
 `sudo systemctl enable iscsid.service`
 
+`microk8s enable community`
+
+`microk8s enable openebs
+
 ## Configure metallb with ingress service
 [Instructions](https://microk8s.io/docs/addon-metallb)
 
-```yaml
-addresspool.yaml
----
-apiVersion: metallb.io/v1beta1
-kind: IPAddressPool
-metadata:
-  name: custom-addresspool
-  namespace: metallb-system
-spec: 
-  addresses:
-  - 192.168.1.1-192.168.1.100
-```
-
 `microk8s kubectl apply -f addresspool.yaml`
+`microk8s kubectl apply -f ingress-service.yaml`
 
 ## Configure Volume Claims
-`sudo nano /srv/jupyter/local-storage-dir.yaml`
-
 `microk8s.kubectl apply -f /srv/jupyter/local-storage-dir.yaml`
 
 `microk8s.kubectl apply -f /srv/jupyter/active-projects.yaml`
@@ -86,7 +73,6 @@ spec:
 `microk8s.kubectl apply -f /srv/jupyter/project-archive.yaml`
 
 ## Install helm
-
 `curl https://raw.githubusercontent.com/helm/helm/HEAD/scripts/get-helm-3 | bash`
 
 We also installed git
