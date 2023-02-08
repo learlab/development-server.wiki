@@ -19,6 +19,7 @@ Anyone can create an account, but an admin will need to activate the account onc
 2. Click on 'sign up to create a new user'
 ![image](https://user-images.githubusercontent.com/82518780/217619513-0793440e-e470-441c-b65c-fc55c882faf2.png)
 3. Enter a username, email address, and password.
+![image](https://user-images.githubusercontent.com/82518780/217619816-c4049614-6db0-4b3c-a1d2-cd4d964c27a4.png)
 4. Contact an administrator so they can approve your account. (This can also be done before creating the account)
 4. Go back to [http://selnx-47ymrt3.vuds.vanderbilt.edu](http://selnx-47ymrt3.vuds.vanderbilt.edu)
 5. Sign in
