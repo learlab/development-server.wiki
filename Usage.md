@@ -69,7 +69,7 @@ When you login, you will have a personal, persistent filesystem. You will also h
 
 * Use the /home/jovyan/work/long_term_storage/ folder for inactive/completed projects. Any large datasets that other people might use can go here. This is 3,700GiB shared between everyone. Use descriptive names.
 
-### Proposed file structure when moving projects into long_term_storage is the following:
+### Proposed file structure when moving projects into project-archive is the following:
 * ISO_8601_project_name
 “Project” can be a specific set of research questions pertaining to a single manuscript, but it might also be a dataset or narrow line of inquiry that could lead to multiple manuscripts. Use descriptive filenames.
    * ISO date format should reflect the time that the folder was moved to long-term storage, expressed as YYYY_MM_DD
@@ -124,4 +124,4 @@ The logic here is basically to let PyTorch, through its pytorch conda channel, h
 Thanks to jupyter-server-proxy, you can run webapps from within JupyterHub. These webapps will be made available at BASE_URL/user/USERNAME/proxy/PORT/
 
 
-For example, Streamlit will by default listen on port 8501. A user (JUPYTERHUB_USERNAME) can access a running Streamlit app at http://as-alesl-nlp.dyn.gsu.edu:31151/user/JUPYTERHUB_USERNAME/proxy/8501/
+For example, Streamlit will by default listen on port 8501. A user (JUPYTERHUB_USERNAME) can access a running Streamlit app at http://selnx-47ymrt3.vuds.vanderbilt.edu/user/JUPYTERHUB_USERNAME/proxy/8501/
