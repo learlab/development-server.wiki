@@ -115,9 +115,9 @@ Follow the prompts, as shown below.
 2. What is your preferred protocol for Git operations? --> HTTPS
 3. Authenticate Git with your GitHub credentials? --> Yes
 4. How would you like to authenticate GitHub CLI? --> Login with a web browser
-    1. Copy your one-time code (OTP)
-    2. Go to [https://github.com/login/device](https://github.com/login/device) on any device. GH CLI will fail to open a browser for you.
-    3. Paste your OTP.
+    1. Copy your one-time password (OTP).
+    2. GitHub CLI will fail to open a browser for you, so you will need to navigate to [https://github.com/login/device](https://github.com/login/device) on your own.
+    3. Paste your one-time password (OTP).
 
 You can use the graphic interface for Git that has been pre-installed to JupyterHub, or you can continue to use the CLI. I find that the GUI is a nice reminder to make frequent commits. 
 
