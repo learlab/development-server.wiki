@@ -32,7 +32,7 @@ We followed the [getting started](https://microk8s.io/docs/getting-started) guid
 
 Move the Kube config to a shared location:  
 
-`sudo mkdir /srv/jupyter/.kube'
+`sudo mkdir /srv/jupyter/.kube`
 
 `microk8s kubectl config view --raw > /srv/jupyter/.kube/config`
 
