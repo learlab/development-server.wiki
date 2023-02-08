@@ -59,7 +59,7 @@ We had to install iscsi before it could be enabled:
 
 `microk8s enable community`
 
-`microk8s enable openebs
+`microk8s enable openebs`
 
 ## Configure metallb with ingress service
 [Instructions](https://microk8s.io/docs/addon-metallb)
@@ -78,7 +78,8 @@ We had to install iscsi before it could be enabled:
 ## Install helm
 `curl https://raw.githubusercontent.com/helm/helm/HEAD/scripts/get-helm-3 | bash`
 
-We also installed git
+We also installed git:
+
 `sudo apt-get install git`
 
 ## Install JupyterHub
