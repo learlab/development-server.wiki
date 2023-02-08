@@ -52,6 +52,7 @@ You can create an environment named MY_ENV_NAME by cloning the base environment.
 If you would prefer to start an environment from scratch, please note that all Python environments should include the package ipykernel. Additional packages are separated by a space:
 
 `conda create -n MY_ENV_NAME --clone base`
+
 `conda create -n MY_ENV_NAME ipykernel scipy`
 
 If you included ipykernel in your environment specification, the environment should now be available in the list of kernels in the JupyterLab interface. It will also persist across sessions, because it is stored under /home/jovyan/conda_envs (persistent), whereas the default environment is stored in /opt/conda (ephemeral).
@@ -82,6 +83,7 @@ When you login, you will have a personal, persistent filesystem. You will also h
 
 ### Proposed file structure when moving projects into project-archive is the following:
 * ISO_8601_project_name
+
 “Project” can be a specific set of research questions pertaining to a single manuscript, but it might also be a dataset or narrow line of inquiry that could lead to multiple manuscripts. Use descriptive filenames.
    * ISO date format should reflect the time that the folder was moved to long-term storage, expressed as YYYY_MM_DD
    * /data
@@ -106,8 +108,7 @@ Please be sure to backup all your important files to the cloud and/or your perso
 ## Version Control
 Your JupyterLab instance comes with a Git extension and Github CLI installed. But first, you will need to link the JupyterLab instance to a Github account.
 
-From within Jupyter, open a terminal and run.
-`gh auth login`
+From within Jupyter, open a terminal and run `gh auth login`.
 	
 Follow the prompts, as shown below.
 1. What account do you want to log into? --> Github.com
@@ -130,9 +131,13 @@ You can use the graphic interface for Git that has been pre-installed to Jupyter
 These are the commands I would use to create a basic, GPU-powered NLP environment called “spacy-cuda”. This is more-or-less equivalent to the base environment that is available without any configuration. Tested 07-10-2022.
 
 `conda create -n spacy-cuda ipykernel spacy`
+
 `conda activate spacy-cuda`
+
 `conda install pytorch cudatoolkit=11.6 -c pytorch -c conda-forge`
+
 `conda install cupy`
+
 `python -m spacy download en_core_web_trf`
 
 The logic here is basically to let PyTorch, through its pytorch conda channel, handle the extremely error-prone cudatoolkit installation. Only once cuda has been installed do we install cupy, which is a dependency of spacy-transformers. Then, we download a transformer-based spaCy model. spaCy will quietly use pip to install remaining dependencies, such as Huggingface Transformers.
