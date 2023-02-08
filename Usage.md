@@ -14,6 +14,14 @@ This domain is only accessible on VU wifi or using the [Vanderbilt VPN](https://
 
 Anyone can create an account, but an admin will need to activate the account once it has been created.
 
+### Creating an Account
+1. Go to [http://selnx-47ymrt3.vuds.vanderbilt.edu](http://selnx-47ymrt3.vuds.vanderbilt.edu)
+2. Click on 'sign up to create a new user'
+3. Enter a username, email address, and password.
+4. Contact 
+4. go back to [http://selnx-47ymrt3.vuds.vanderbilt.edu](http://selnx-47ymrt3.vuds.vanderbilt.edu)
+5. 
+
 ## Choosing an Instance
 Standard - use this for JupyterLab.
 RStudio - use this for RStudio.
