@@ -26,15 +26,15 @@ Anyone can create an account, but an admin will need to activate the account onc
 Administrators can approve an account at the [/hub/authorize location](http://selnx-47ymrt3.vuds.vanderbilt.edu/hub/authorize)
 
 ## Choosing an Instance
-Standard - use this for JupyterLab.
-RStudio - use this for RStudio.
-* The RStudio interface does not provide a button to get back to JupyterHub.
-* You can always use this URL if you need to switch to a different instance: [http://selnx-47ymrt3.vuds.vanderbilt.edu](http://selnx-47ymrt3.vuds.vanderbilt.edu)
-GPU - use this if you need a GPU.
-* There are three GPUs
-* Please remember to stop your server when you are done using CUDA:
-   * “File” → “Hub Control Panel” → “Stop My Server”
-* If you try to use the GPU while all three are already in use, JupyterHub will take a few minutes to recover. Sorry, this is difficult to change.
+* Standard - use this for JupyterLab.
+* RStudio - use this for RStudio.
+    * The RStudio interface does not provide a button to get back to JupyterHub.
+    * You can always use this URL if you need to switch to a different instance: [http://selnx-47ymrt3.vuds.vanderbilt.edu/hub/home](http://selnx-47ymrt3.vuds.vanderbilt.edu/hub/home)
+* GPU - use this if you need a GPU.
+    * There are three GPUs
+    * Please remember to stop your server when you are done using CUDA:
+        * “File” → “Hub Control Panel” → “Stop My Server”
+    * If you try to use the GPU while all three are already in use, you will hit a resource allocation error. Get on [Slack](https://aloeinstitute.slack.com/archives/C04NT6BJDN0) to see if someone can free up a GPU for you.
 
 ## Packages
 By default, packages will not persist across sessions. If you manually restart the server or it stops for some other reason, your installed packages will be lost. See the environments section for details on creating a custom, persistent Conda environment.
@@ -42,7 +42,8 @@ By default, packages will not persist across sessions. If you manually restart t
 The default environment comes preloaded with spaCy, PyTorch, Spark, NLTK, and some other useful stuff. See the Appendix for details on reproducing the default environment.
 
 You also have passwordless sudo for installing packages with apt. Only use sudo when necessary, you won’t need this often.
-Environments
+
+## Virtual Environments
 
 While it is fine to use the default environment, any packages you install will be lost across sessions. It is good practice to use virtual environments to have more control over your packages. As a bonus, your virtual environments will persist across sessions!
 
@@ -119,7 +120,7 @@ Follow the prompts, as shown below.
 
 You can use the graphic interface for Git that has been pre-installed to JupyterHub, or you can continue to use the CLI. I find that the GUI is a nice reminder to make frequent commits. 
 
-Additional Tips:
+### Additional Tips:
 * Set the default branch to “main” instead of “master”:
    * git config --global init.defaultBranch main
 * You should probably change the “simplestaging” value to “true” in the Git extension settings.
@@ -136,9 +137,7 @@ These are the commands I would use to create a basic, GPU-powered NLP environmen
 
 The logic here is basically to let PyTorch, through its pytorch conda channel, handle the extremely error-prone cudatoolkit installation. Only once cuda has been installed do we install cupy, which is a dependency of spacy-transformers. Then, we download a transformer-based spaCy model. spaCy will quietly use pip to install remaining dependencies, such as Huggingface Transformers.
 
-
 ## Running a Webapp from Jupyterhub
 Thanks to jupyter-server-proxy, you can run webapps from within JupyterHub. These webapps will be made available at BASE_URL/user/USERNAME/proxy/PORT/
-
 
 For example, Streamlit will by default listen on port 8501. A user (JUPYTERHUB_USERNAME) can access a running Streamlit app at http://selnx-47ymrt3.vuds.vanderbilt.edu/user/JUPYTERHUB_USERNAME/proxy/8501/
