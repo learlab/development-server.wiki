@@ -8,7 +8,7 @@ Before preceding, you might consider reading some advice for scientific computin
 ## Accessing the Server
 [http://selnx-47ymrt3.vuds.vanderbilt.edu](http://selnx-47ymrt3.vuds.vanderbilt.edu)
 
-This domain is only accessible on VU wifi or using the [Vanderbilt VPN](https://it.vanderbilt.edu/services/catalog/end-point_computing/network_access/remote-access/index.php).
+This domain is only accessible on VuNet wifi or using the [Vanderbilt VPN](https://it.vanderbilt.edu/services/catalog/end-point_computing/network_access/remote-access/index.php).
 
 ## Logging in to the Server
 
