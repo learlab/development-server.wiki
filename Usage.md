@@ -18,9 +18,9 @@ Anyone can create an account, but an admin will need to activate the account onc
 1. Go to [http://selnx-47ymrt3.vuds.vanderbilt.edu](http://selnx-47ymrt3.vuds.vanderbilt.edu)
 2. Click on 'sign up to create a new user'
 3. Enter a username, email address, and password.
-4. Contact an administrator so they can approve your account.
+4. Contact an administrator so they can approve your account. (This can also be done before creating the account)
 4. Go back to [http://selnx-47ymrt3.vuds.vanderbilt.edu](http://selnx-47ymrt3.vuds.vanderbilt.edu)
-5. 
+5. Sign in
 
 Administrators can approve an account at the [/hub/authorize location](http://selnx-47ymrt3.vuds.vanderbilt.edu/hub/authorize)
 
