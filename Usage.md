@@ -97,8 +97,15 @@ Your JupyterLab instance comes with a Git extension and Github CLI installed. Bu
 From within Jupyter, open a terminal and run.
 `gh auth login`
 	
-Follow the prompts, as shown below. You will need to manually open https://github.com/login/device and paste the one-time code.
-  
+Follow the prompts, as shown below.
+1. What account do you want to log into? --> Github.com
+2. What is your preferred protocol for Git operations? --> HTTPS
+3. Authenticate Git with your GitHub credentials? --> Yes
+4. How would you like to authenticate GitHub CLI? --> Login with a web browser
+  1. Copy your one-time code (OTP)
+  2. Go to [https://github.com/login/device](https://github.com/login/device) on any device. GH CLI will fail to open a browser for you.
+  3. Paste your OTP.
+
 You can use the graphic interface for Git that has been pre-installed to JupyterHub, or you can continue to use the CLI. I find that the GUI is a nice reminder to make frequent commits. 
 
 Additional Tips:
