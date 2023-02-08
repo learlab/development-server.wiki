@@ -29,6 +29,7 @@ We followed the [getting started](https://microk8s.io/docs/getting-started) guid
 `sudo snap install microk8s --classic --channel=1.26`
 
 `sudo usermod -a -G microk8s $USER`
+
 `su $USER`
 
 Move the Kube config to a shared location:  
@@ -50,6 +51,7 @@ Move the Kube config to a shared location:
 
 ## Configure dynamic volume provisioning
 We had to install iscsi before it could be enabled:  
+
 `sudo apt install open-iscsi`
 
 `sudo systemctl enable iscsid.service`
@@ -62,6 +64,7 @@ We had to install iscsi before it could be enabled:
 [Instructions](https://microk8s.io/docs/addon-metallb)
 
 `microk8s kubectl apply -f addresspool.yaml`
+
 `microk8s kubectl apply -f ingress-service.yaml`
 
 ## Configure Volume Claims
@@ -84,9 +87,11 @@ We also installed git
 `helm repo update`
 
 We install with the following command:  
+
 `helm upgrade --cleanup-on-fail --install jhub jupyterhub/jupyterhub --namespace jhub --create-namespace --values config.yaml`
 
 Set jhub to be the default namespace for microk8s kubectl commands:  
+
 `microk8s kubectl config set-context microk8s --namespace jhub`
 
 ### Command to update JupyterHub deployment
@@ -96,6 +101,7 @@ Set jhub to be the default namespace for microk8s kubectl commands:
 
 ### Allow SSH
 `sudo ufw enable`  
+
 `sudo ufw allow 22`
 
 ## Install Github Cli
