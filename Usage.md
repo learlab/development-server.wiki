@@ -1,2 +1,137 @@
-Resource Allocation
-How to manage environments
+﻿# Learlab Development Server
+The server is a Dell 7920 tower located in One Magnolia Circle, Room 226
+
+You may be interested in learning more about [Good Enough Practices in Scientific Computing](http://swcarpentry.github.io/good-enough-practices-in-scientific-computing/).
+
+
+[Good Research Code](https://goodresearch.dev/pipelines.html) is also worth a read.
+
+## Accessing the Server
+[http://selnx-47ymrt3.vuds.vanderbilt.edu](http://selnx-47ymrt3.vuds.vanderbilt.edu)
+
+This domain is only accessible on VU wifi or using the [Vanderbilt VPN](https://it.vanderbilt.edu/services/catalog/end-point_computing/network_access/remote-access/index.php).
+
+## Logging in to the Server
+
+Anyone can create an account, but an admin will need to activate the account once it has been created.
+
+## Choosing an Instance
+Standard - use this for JupyterLab.
+RStudio - use this for RStudio.
+* The RStudio interface does not provide a button to get back to JupyterHub.
+* You can always use this URL if you need to switch to a different instance: http://as-alesl-nlp.dyn.gsu.edu:31151/hub/home
+GPU - use this if you need a GPU.
+* There are three GPUs
+* Please remember to stop your server when you are done using CUDA:
+   * “File” → “Hub Control Panel” → “Stop My Server”
+* If you try to use the GPU while all three are already in use, JupyterHub will take a few minutes to recover. Sorry, this is difficult to change.
+
+## Packages
+By default, packages will not persist across sessions. If you manually restart the server or it stops for some other reason, your installed packages will be lost. See the environments section for details on creating a custom, persistent Conda environment.
+
+The default environment comes preloaded with spaCy, PyTorch, Spark, NLTK, and some other useful stuff. See the Appendix for details on reproducing the default environment.
+
+You also have passwordless sudo for installing packages with apt. Only use sudo when necessary, you won’t need this often.
+Environments
+
+While it is fine to use the default environment, any packages you install will be lost across sessions. It is good practice to use virtual environments to have more control over your packages. As a bonus, your virtual environments will persist across sessions!
+
+You can create an environment named MY_ENV_NAME by cloning the base environment. 
+
+If you would prefer to start an environment from scratch, please note that all Python environments should include the package ipykernel. Additional packages are separated by a space:
+
+`conda create -n MY_ENV_NAME --clone base`
+`conda create -n MY_ENV_NAME ipykernel scipy`
+
+If you included ipykernel in your environment specification, the environment should now be available in the list of kernels in the JupyterLab interface. It will also persist across sessions, because it is stored under /home/jovyan/conda_envs (persistent), whereas the default environment is stored in /opt/conda (ephemeral).
+
+Rather than the usual (conda activate MY_ENV_NAME), you will need to run source activate:
+
+`source activate MY_ENV_NAME`	
+
+While possible, it is not simple to persist system installations across sessions (anything you install using sudo apt-get). You can check if a Conda package exists for your software. If there is a need for a package that must be installed with apt-get, please contact a server administrator. They will likely want to update the Docker image to include your required system package, which will then be available to all users.
+Custom Python Modules/Scripts
+Some users have written Python scripts that are shared in ~/shared/scripts/
+
+
+To use these scripts, first ensure that build-tools was installed. You can run conda install conda-build. 
+
+
+Then, run conda-develop ~/shared/scripts/MODULE_NAME from within a Conda environment and you will be able to import that module from within the Conda environment where it was installed.
+File System
+The file system is accessible through your Jupyter server.
+
+
+When you login, you will have a personal, persistent filesystem. You will also have “shared” and “long_term_storage” directories.
+
+
+* Use your home folder for active projects. This appears as / in the JupyterLab interface, but the full path is /home/jovyan/work/. It is limited to 50GiB.
+
+
+* Use /home/jovyan/work/shared/ for collaborative projects and shared resources. Any large datasets that other people might use can go here. Use descriptive names. Limited to 1,000GiB shared between everyone.
+
+
+* Use the /home/jovyan/work/long_term_storage/ folder for inactive/completed projects. This is 3.4TiB shared between everyone. Use descriptive names.
+
+
+Proposed file structure when moving projects into long_term_storage is the following:
+* ISO_8601_project_name
+“Project” can be a specific set of research questions pertaining to a single manuscript, but it might also be a dataset or narrow line of inquiry that could lead to multiple manuscripts. Use descriptive filenames.
+   * ISO date format should reflect the time that the folder was moved to long-term storage, expressed as YYYY_MM_DD
+   * /data
+      * Raw text data
+      * Non-destructively pre-processed data (.spacy files)
+   * /bin
+      * Canonically used for compiled code
+      * In-house scripts and downloaded models can go here
+   * /results
+      * intermediate data as a result of cleaning or processing steps
+      * publication-ready figures, tables
+   * /src
+      * all code written for the project including .ipynb files
+   * /doc
+      * documentation of source code
+      * files related to manuscripts
+
+
+THERE IS NO BACK UP. Please be sure to backup all your important files to the cloud and/or your personal computer on a regular basis.
+Version Control
+Your JupyterLab instance comes with a Git extension and Github CLI installed. But first, you will need to link the JupyterLab instance to a Github account.
+
+
+From within Jupyter, open a terminal and run.
+gh auth login
+	
+
+Follow the prompts, as shown below. You will need to manually open https://github.com/login/device and paste the one-time code.
+  
+
+You can use the graphic interface for Git that has been pre-installed to JupyterHub, or you can continue to use the CLI. I find that the GUI is a nice reminder to make frequent commits. 
+
+
+Additional Tips:
+* Set the default branch to “main” instead of “master”:
+   * git config --global init.defaultBranch main
+* You should probably change the “simplestaging” value to “true” in the Git extension settings.
+
+
+Appendix
+Example Environment
+These are the commands I would use to create a basic, GPU-powered NLP environment called “spacy-cuda”. This is more-or-less equivalent to the base environment that is available without any configuration. Tested 07-10-2022.
+
+
+conda create -n spacy-cuda ipykernel spacy
+conda activate spacy-cuda
+conda install pytorch cudatoolkit=11.6 -c pytorch -c conda-forge
+conda install cupy
+python -m spacy download en_core_web_trf
+	
+
+The logic here is basically to let PyTorch, through its pytorch conda channel, handle the extremely error-prone cudatoolkit installation. Only once cuda has been installed do we install cupy, which is a dependency of spacy-transformers. Then, we download a transformer-based spaCy model. spaCy will quietly use pip to install remaining dependencies, such as Huggingface Transformers.
+
+
+Running a Webapp from Jupyterhub
+Thanks to jupyter-server-proxy, you can run webapps from within JupyterHub. These webapps will be made available at BASE_URL/user/USERNAME/proxy/PORT/
+
+
+For example, Streamlit will by default listen on port 8105. A user (JUPYTERHUB_USERNAME) can access a running Streamlit app at http://as-alesl-nlp.dyn.gsu.edu:31151/user/JUPYTERHUB_USERNAME/proxy/8501/
