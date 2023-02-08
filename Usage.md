@@ -1,10 +1,9 @@
 ﻿# Learlab Development Server
 The server is a Dell 7920 tower located in One Magnolia Circle, Room 226
 
-You may be interested in learning more about [Good Enough Practices in Scientific Computing](http://swcarpentry.github.io/good-enough-practices-in-scientific-computing/).
-
-
-[Good Research Code](https://goodresearch.dev/pipelines.html) is also worth a read.
+Before preceding, you might consider reading some advice for scientific computing:
+* [Good Enough Practices in Scientific Computing](http://swcarpentry.github.io/good-enough-practices-in-scientific-computing/)
+* [Good Research Code](https://goodresearch.dev/pipelines.html)
 
 ## Accessing the Server
 [http://selnx-47ymrt3.vuds.vanderbilt.edu](http://selnx-47ymrt3.vuds.vanderbilt.edu)
