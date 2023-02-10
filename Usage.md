@@ -25,7 +25,7 @@ Anyone can create an account, but an admin will need to activate the account onc
 
 Administrators can approve an account at the [/hub/authorize location](http://selnx-47ymrt3.vuds.vanderbilt.edu/hub/authorize)
 
-## Choosing an Instance
+## Server Options (choosing an instance)
 * Standard - use this for JupyterLab.
 * RStudio - use this for RStudio.
     * The RStudio interface does not provide a button to get back to JupyterHub.
