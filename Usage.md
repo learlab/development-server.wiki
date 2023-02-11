@@ -71,7 +71,7 @@ To use these scripts, first ensure that build-tools was installed. You can run `
 Then, run `conda-develop ~/shared/scripts/MODULE_NAME` from within a Conda environment and you will be able to import that module from within the Conda environment where it was installed.
 
 ## File System
-⚠️ **THERE IS NO BACKUP** ⚠️ 
+⚠️ **THERE IS NO BACKUP. MAKE YOUR OWN BACKUPS.** ⚠️ 
 
 The file system is accessible through your Jupyter server.
 
@@ -80,10 +80,10 @@ When you login, you will have a personal, persistent filesystem. You will also h
 * Use your home folder for active projects. This appears as / in the JupyterLab interface, but the full path is /home/jovyan/work/. It is limited to 50GiB.
 
 * Use /home/jovyan/work/active-projects/ for collaborative projects and shared resources. Limited to 3,700GiB shared between everyone. Use descriptive names!
-  * ⚠️ **ANYONE CAN DELETE ANY SHARED FILES PERMANENTLY** ⚠️ 
+  * ⚠️ **ANYONE CAN DELETE ANY SHARED FILES PERMANENTLY (EVEN BY MISTAKE)** ⚠️ 
 
 * Use the /home/jovyan/work/project-archive/ folder for inactive/completed projects. This is 3,700GiB shared between everyone. Use descriptive names.
-  * ⚠️ **ANYONE CAN DELETE ANY SHARED FILES PERMANENTLY** ⚠️ 
+  * ⚠️ **ANYONE CAN DELETE ANY SHARED FILES PERMANENTLY (EVEN BY MISTAKE)** ⚠️ 
 
 ### Proposed file structure when moving projects into project-archive is the following:
 * ISO_8601_project_name
@@ -105,7 +105,7 @@ When you login, you will have a personal, persistent filesystem. You will also h
       * documentation of source code
       * files related to manuscripts
 
-⚠️ **THERE IS NO BACKUP** ⚠️ 
+⚠️ **THERE IS NO BACKUP. MAKE YOUR OWN BACKUPS.** ⚠️ 
 
 Please be sure to backup all your important files to the cloud and/or your personal computer on a regular basis.
 
