@@ -80,10 +80,10 @@ When you login, you will have a personal, persistent filesystem. You will also h
 * Use your home folder for active projects. This appears as / in the JupyterLab interface, but the full path is /home/jovyan/work/. It is limited to 50GiB.
 
 * Use /home/jovyan/work/active-projects/ for collaborative projects and shared resources. Limited to 3,700GiB shared between everyone. Use descriptive names!
-  * ⚠️ **ANYONE CAN DELETE ANY SHARED FILES PERMANENTLY (EVEN BY MISTAKE)** ⚠️ 
+> ⚠️ **ANYONE CAN DELETE ANY SHARED FILES PERMANENTLY (EVEN BY MISTAKE)** ⚠️ 
 
 * Use the /home/jovyan/work/project-archive/ folder for inactive/completed projects. This is 3,700GiB shared between everyone. Use descriptive names.
-  * ⚠️ **ANYONE CAN DELETE ANY SHARED FILES PERMANENTLY (EVEN BY MISTAKE)** ⚠️ 
+> ⚠️ **ANYONE CAN DELETE ANY SHARED FILES PERMANENTLY (EVEN BY MISTAKE)** ⚠️ 
 
 ### Proposed file structure when moving projects into project-archive is the following:
 * ISO_8601_project_name
