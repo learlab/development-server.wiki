@@ -117,4 +117,9 @@ curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo 
 && sudo apt install gh -y
 ```
 
+# Appendix
+I ran the following command, which should permanently add the KUBECONFIG location to PATH for all users... (export is temporary)
+`echo "KUBECONFIG=/srv/jupyter/.kube/config">>/etc/environment`
+
+
 
