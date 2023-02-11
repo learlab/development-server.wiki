@@ -1,3 +1,22 @@
+# Overview
+
+We have done our best to document all the commands we ran during deployment. The purpose of this document is mainly to assist with troubleshooting when something goes wrong with the server. Besides the following commands, the configuration files in this repository describe how our Jupyterhub was deployed.
+
+## Frequently used commands and notes
+To apply changes to `/srv/jupyter/config.yaml`, you will need to run:
+
+`helm upgrade --cleanup-on-fail jhub jupyterhub/jupyterhub --values /srv/jupyter/config.yaml`
+
+If you encounter the following:
+
+```Error: UPGRADE FAILED: Kubernetes cluster unreachable: Get "http://localhost:8080/version": dial tcp 127.0.0.1:8080: connect: connection refused```
+
+Then, you probably need to run
+
+`export KUBECONFIG=/srv/jupyter/.kube/config`
+
+# Log of commands used during initial deployment
+
 ## Disable power management features and remove swapfile.  
 Make sure secure boot is disabled.
 
@@ -41,7 +60,7 @@ Move the Kube config to a shared location:
 
 `sudo chown -R $USER:microk8s /srv/jupyter`
 
-### Make sure to add that to PATH:  
+Make sure to add that to PATH:  
 `export KUBECONFIG=/srv/jupyter/.kube/config`
 
 ## Install Microk8s Addons
@@ -95,9 +114,6 @@ We install with the following command:
 Set jhub to be the default namespace for microk8s kubectl commands:  
 
 `microk8s kubectl config set-context microk8s --namespace jhub`
-
-### Command to update JupyterHub deployment
-`helm upgrade --cleanup-on-fail jhub jupyterhub/jupyterhub --values /srv/jupyter/config.yaml`
 
 ## Configure Networking
 
