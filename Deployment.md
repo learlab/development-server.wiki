@@ -1,4 +1,5 @@
 # Overview
+![image](https://user-images.githubusercontent.com/55119338/218487882-3d7347cc-e891-423c-bd74-9db3e2dde19c.png)
 
 We have done our best to document all the commands we ran during deployment. The purpose of this document is mainly to assist with troubleshooting when something goes wrong with the server. Besides the following commands, the configuration files in this repository describe how our Jupyterhub was deployed.
 
