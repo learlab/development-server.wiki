@@ -67,6 +67,8 @@ While possible, it is not simple to persist system installations across sessions
 
 This topic is a work in progress. I (Langdon) am currently testing workflows with `renv`. `renv` is installed by default in the RStudio image and seems to work well with zero configuration.
 
+[Introduction to renv](https://rstudio.github.io/renv/articles/renv.html)
+
 ## Custom Python Modules/Scripts
 Some users have written Python scripts that are shared in ~/active-projects/scripts/
 
