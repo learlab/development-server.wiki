@@ -16,6 +16,10 @@ Then, you probably need to run
 
 `export KUBECONFIG=/srv/jupyter/.kube/config`
 
+To update any other service's configuration file, you can run:
+
+microk8s kubectl apply -f SERVICE_NAME.yaml
+
 # Log of commands used during initial deployment
 
 ## Disable power management features and remove swapfile.  
