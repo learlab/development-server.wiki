@@ -127,7 +127,13 @@ Follow the prompts, as shown below.
     2. GitHub CLI will fail to open a browser for you, so you will need to navigate to [https://github.com/login/device](https://github.com/login/device) on your own.
     3. Paste your one-time password (OTP).
 
-You can use the graphic interface for Git that has been pre-installed to JupyterHub, or you can continue to use the CLI. I find that the GUI is a nice reminder to make frequent commits. 
+In addition to authorizing your Github account, you will want to specify your identity with git:
+
+`git config --global user.name "Your Name"`
+
+`git config --global user.email "youremail@yourdomain.com"`
+
+You can use the graphic interface for Git that has been pre-installed to JupyterHub, or you can continue to use the CLI. I find that the GUI is a nice reminder to make frequent commits.
 
 ### Additional Tips:
 * Set the default branch to “main” instead of “master”:
@@ -151,6 +157,8 @@ These are the commands I would use to create a basic, GPU-powered NLP environmen
 The logic here is basically to let PyTorch, through its pytorch conda channel, handle the extremely error-prone cudatoolkit installation. Only once cuda has been installed do we install cupy, which is a dependency of spacy-transformers. Then, we download a transformer-based spaCy model. spaCy will quietly use pip to install remaining dependencies, such as Huggingface Transformers.
 
 ## Running a Webapp from Jupyterhub
-Thanks to jupyter-server-proxy, you can run webapps from within JupyterHub. These webapps will be made available at BASE_URL/user/USERNAME/proxy/PORT/
+Thanks to jupyter-server-proxy, you can run webapps from within JupyterHub. These webapps will be made available at `/user/USER_NAME/proxy/PORT_NUMBER/`
 
-For example, Streamlit will by default listen on port 8501. A user (JUPYTERHUB_USERNAME) can access a running Streamlit app at http://selnx-47ymrt3.vuds.vanderbilt.edu/user/JUPYTERHUB_USERNAME/proxy/8501/
+For example, Streamlit will by default listen on port 8501. A user (USER_NAME) can access a running Streamlit app at
+
+`http://selnx-47ymrt3.vuds.vanderbilt.edu/user/USER_NAME/proxy/8501/`
