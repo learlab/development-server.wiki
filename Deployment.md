@@ -18,7 +18,7 @@ Then, you probably need to run
 
 To update any other service's configuration file, you can run:
 
-`microk8s kubectl apply -f SERVICE_NAME.yaml`
+`microk8s kubectl apply -f /srv/jupyter/SERVICE_NAME.yaml`
 
 # Log of commands used during initial deployment
 
