@@ -63,6 +63,10 @@ Rather than the usual (conda activate MY_ENV_NAME), you will need to run source 
 
 While possible, it is not simple to persist system installations across sessions (anything you install using sudo apt-get). You can check if a Conda package exists for your software. If there is a need for a package that must be installed with apt-get, please contact a server administrator. They will likely want to update the Docker image to include your required system package, which will then be available to all users.
 
+## Virtual Environments in R
+
+This topic is a work in progress. I (Langdon) suspect that the best approach will be to use Conda for virtual environments in RStudio, but there are some caveats. I am currently testing this out, and will update this section if the workflow seems suitable. In the meantime, some helpful suggestions can be found [here](https://community.rstudio.com/t/why-not-r-via-conda/9438/4).
+
 ## Custom Python Modules/Scripts
 Some users have written Python scripts that are shared in ~/active-projects/scripts/
 
