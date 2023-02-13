@@ -43,7 +43,7 @@ The default environment comes preloaded with spaCy, PyTorch, Spark, NLTK, and so
 
 You also have passwordless sudo for installing packages with apt. Only use sudo when necessary, you won’t need this often.
 
-## Virtual Environments
+## Virtual Environments in Python
 
 While it is fine to use the default environment, any packages you install will be lost across sessions. It is good practice to use virtual environments to have more control over your packages. As a bonus, your virtual environments will persist across sessions!
 
@@ -65,7 +65,7 @@ While possible, it is not simple to persist system installations across sessions
 
 ## Virtual Environments in R
 
-This topic is a work in progress. I (Langdon) suspect that the best approach will be to use Conda for virtual environments in RStudio, but there are some caveats. I am currently testing this out, and will update this section if the workflow seems suitable. In the meantime, some helpful suggestions can be found [here](https://community.rstudio.com/t/why-not-r-via-conda/9438/4).
+This topic is a work in progress. I (Langdon) am currently testing workflows with `renv`. `renv` is installed by default in the RStudio image and seems to work well with zero configuration.
 
 ## Custom Python Modules/Scripts
 Some users have written Python scripts that are shared in ~/active-projects/scripts/
