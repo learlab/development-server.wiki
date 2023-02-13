@@ -133,7 +133,7 @@ In addition to authorizing your Github account, you will want to specify your id
 
 `git config --global user.email "youremail@yourdomain.com"`
 
-You can use the graphic interface for Git that has been pre-installed to JupyterHub, or you can continue to use the CLI. I find that the GUI is a nice reminder to make frequent commits.
+You can use the graphic interface for Git that has been pre-installed to JupyterLab, or you can continue to use the CLI. I find that the GUI is a nice reminder to make frequent commits.
 
 ### Additional Tips:
 * Set the default branch to “main” instead of “master”:
