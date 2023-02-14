@@ -57,9 +57,7 @@ If you would prefer to start an environment from scratch, please note that all P
 
 If you included ipykernel in your environment specification, the environment should now be available in the list of kernels in the JupyterLab interface. It will also persist across sessions, because it is stored under /home/jovyan/conda_envs (persistent), whereas the default environment is stored in /opt/conda (ephemeral).
 
-Rather than the usual (conda activate MY_ENV_NAME), you will need to run source activate:
-
-`source activate MY_ENV_NAME`	
+You can use the Jupyter GUI to switch between your environments. When you are on the terminal, the command is `conda activate MY_ENV_NAME` or `source activate MY_ENV_NAME`.
 
 While possible, it is not simple to persist system installations across sessions (anything you install using sudo apt-get). You can check if a Conda package exists for your software. If there is a need for a package that must be installed with apt-get, please contact a server administrator. They will likely want to update the Docker image to include your required system package, which will then be available to all users.
 
