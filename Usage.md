@@ -72,7 +72,7 @@ Some users have written Python scripts that are shared in ~/active-projects/scri
 
 To use these scripts, first ensure that build-tools was installed. You can run `conda install conda-build`. 
 
-Then, run `conda-develop ~/shared/scripts/PACKAGE_NAME/MODULE_NAME` from within a Conda environment and you will be able to import that module from within the Conda environment where it was installed.
+Then, run `conda-develop ~/active-projects/scripts/PACKAGE_NAME/MODULE_NAME` from within a Conda environment and you will be able to import that module from within the Conda environment where it was installed.
 
 ## File System
 ⚠️ **THERE IS NO BACKUP. MAKE YOUR OWN BACKUPS.** ⚠️ 
