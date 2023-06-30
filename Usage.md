@@ -1,7 +1,7 @@
 ﻿# Learlab Development Server
 The server is a Dell 7920 tower located in One Magnolia Circle, Room 226
 
-Before preceding, you might consider reading some advice for scientific computing:
+Before proceeding, you might consider reading some advice for scientific computing:
 * [Good Enough Practices in Scientific Computing](http://swcarpentry.github.io/good-enough-practices-in-scientific-computing/)
 * [Good Research Code](https://goodresearch.dev/pipelines.html)
 
