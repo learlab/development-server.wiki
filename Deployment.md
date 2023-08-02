@@ -6,7 +6,7 @@ We have done our best to document all the commands we ran during deployment. The
 ## Frequently used commands and notes
 To apply changes to `/srv/jupyter/config.yaml`, you will need to run:
 
-`helm upgrade --cleanup-on-fail jhub jupyterhub/jupyterhub --values /srv/jupyter/config.yaml --set-file hub.extraFiles.custom_pod_hook.stringData=./shared-private-volumes.py`
+`helm upgrade --cleanup-on-fail jhub jupyterhub/jupyterhub --values /srv/jupyter/config.yaml --set-file hub.extraFiles.custom_pod_hook.stringData=/srv/jupyter/shared-private-volumes.py`
 
 If you encounter the following:
 
@@ -88,9 +88,7 @@ We had to install iscsi before it could be enabled:
 ## Configure metallb with ingress service
 [Instructions](https://microk8s.io/docs/addon-metallb)
 
-`microk8s kubectl apply -f addresspool.yaml`
-
-`microk8s kubectl apply -f ingress-service.yaml`
+I think we can skip this and use NodePort...
 
 ## Configure Volume Claims
 `microk8s.kubectl apply -f /srv/jupyter/local-storage-dir.yaml`
@@ -142,5 +140,5 @@ curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo 
 I ran the following command, which should permanently add the KUBECONFIG location to PATH for all users... (export is temporary)
 `echo "KUBECONFIG=/srv/jupyter/.kube/config">>/etc/environment`
 
-
-
+If you need to a run a new service on the machine, you can request a route from Vanderbilt IT here:
+https://it.vanderbilt.edu/services/catalog/infrastructure/network/load_balancing.php
