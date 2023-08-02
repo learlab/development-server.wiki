@@ -7,7 +7,10 @@ We have done our best to document all the commands we ran during deployment. The
 To apply changes to `/srv/jupyter/config.yaml`, you will need to run:
 
 Note: This command manually sets the version to beta. Once there is a full release of helm chart 3.0, we can drop the version argument.
-`helm upgrade --cleanup-on-fail jhub jupyterhub/jupyterhub --values /srv/jupyter/config.yaml --version=3.0.0-beta.3 --set-file hub.extraFiles.custom_pod_hook.stringData=/srv/jupyter/shared-private-volumes.py`
+`helm upgrade --cleanup-on-fail jhub jupyterhub/jupyterhub --values /srv/jupyter/config.yaml --version=3.0.0-beta.3`
+
+Add this flag to the above command if any private shared volumes (shared directories that specific users have access to) are in use:
+`--set-file hub.extraFiles.custom_pod_hook.stringData=/srv/jupyter/shared-private-volumes.py`
 
 If you encounter the following:
 
