@@ -88,7 +88,7 @@ We had to install iscsi before it could be enabled:
 ## Configure metallb with ingress service
 [Instructions](https://microk8s.io/docs/addon-metallb)
 
-I think we can skip this and use NodePort...
+`microk8s enable metallb:10.0.0.100-10.0.0.200`
 
 ## Configure Volume Claims
 `microk8s.kubectl apply -f /srv/jupyter/local-storage-dir.yaml`
