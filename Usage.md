@@ -1,47 +1,45 @@
 ﻿# Learlab Development Server
-The server is a Dell 7920 tower located in One Magnolia Circle, Room 226
+The server is a Dell 7920 located in the Hill Data Center. Physical access can be granted by the [Networking and Operations Center](https://it.vanderbilt.edu/services/catalog/infrastructure/monitoring/network_operations_center.php).
 
 Before proceeding, you might consider reading some advice for scientific computing:
 * [Good Enough Practices in Scientific Computing](http://swcarpentry.github.io/good-enough-practices-in-scientific-computing/)
 * [Good Research Code](https://goodresearch.dev/pipelines.html)
 
 ## Accessing the Server
-[http://selnx-47ymrt3.vuds.vanderbilt.edu](http://selnx-47ymrt3.vuds.vanderbilt.edu)
+[https://jupyter.learlab.vanderbilt.edu/](https://jupyter.learlab.vanderbilt.edu/)
 
-This domain is only accessible on VuNet wifi or using the [Vanderbilt VPN](https://it.vanderbilt.edu/services/catalog/end-point_computing/network_access/remote-access/index.php).
+SSH Access is provided for pre-approved users on Vanderbilt networks only. The IP address is `10.33.2.42`.
 
 ## Logging in to the Server
 
-Anyone can create an account, but an admin will need to activate the account once it has been created.
+Anyone can create an account, but an admin will need to activate the account once it has been created. Administrators can approve an account at the [/hub/authorize location](https://jupyter.learlab.vanderbilt.edu/hub/authorize)
 
 ### Creating an Account
-1. Go to [http://selnx-47ymrt3.vuds.vanderbilt.edu](http://selnx-47ymrt3.vuds.vanderbilt.edu)
+1. Go to [https://jupyter.learlab.vanderbilt.edu/](https://jupyter.learlab.vanderbilt.edu/)
 2. Click on 'sign up to create a new user'
 ![image](https://user-images.githubusercontent.com/82518780/217619513-0793440e-e470-441c-b65c-fc55c882faf2.png)
 3. Enter a username, email address, and password.
 4. Contact an administrator so they can approve your account. (This can also be done before creating the account)
-5. Go back to [http://selnx-47ymrt3.vuds.vanderbilt.edu](http://selnx-47ymrt3.vuds.vanderbilt.edu)
+5. Go back to [https://jupyter.learlab.vanderbilt.edu/](https://jupyter.learlab.vanderbilt.edu/)
 6. Sign in
 
-Administrators can approve an account at the [/hub/authorize location](http://selnx-47ymrt3.vuds.vanderbilt.edu/hub/authorize)
+Administrators can approve an account at the [/hub/authorize location](https://jupyter.learlab.vanderbilt.edu/hub/authorize)
 
 ## Server Options (choosing an instance)
 * Standard - use this for JupyterLab.
 * RStudio - use this for RStudio.
     * The RStudio interface does not provide a button to get back to JupyterHub.
-    * You can always use this URL if you need to switch to a different instance: [http://selnx-47ymrt3.vuds.vanderbilt.edu/hub/home](http://selnx-47ymrt3.vuds.vanderbilt.edu/hub/home)
+    * You can always use this URL if you need to switch to a different instance: [https://jupyter.learlab.vanderbilt.edu/hub/home](https://jupyter.learlab.vanderbilt.edu/hub/home)
 * GPU - use this if you need a GPU.
-    * There are three GPUs
-    * Please remember to stop your server when you are done using CUDA:
-        * “File” → “Hub Control Panel” → “Stop My Server”
-    * If you try to use the GPU while all three are already in use, you will hit a resource allocation error. Get on [Slack](https://aloeinstitute.slack.com/archives/C04NT6BJDN0) to see if someone can free up a GPU for you.
+    * There are 3 GPUs
+    * If you try to use the GPU while all 3 are already in use, you will hit a resource allocation error. Get on [Slack](https://aloeinstitute.slack.com/archives/C04NT6BJDN0) to see if someone can free up a GPU for you.
 
 ## Packages
-By default, packages will not persist across sessions. If you manually restart the server or it stops for some other reason, your installed packages will be lost. See the environments section for details on creating a custom, persistent Conda environment.
+By default, packages will not persist across sessions. If you manually restart your jupyter instance or it stops for some other reason, your installed packages will be lost. See the environments section for details on creating a custom, persistent Conda environment.
 
-The default environment comes preloaded with spaCy, PyTorch, Spark, NLTK, and some other useful stuff. See the Appendix for details on reproducing the default environment.
+The default environment comes preloaded with CUDA-enabled PyTorch and some basic packages. See the Appendix for details on reproducing the default environment.
 
-You also have passwordless sudo for installing packages with apt. Only use sudo when necessary, you won’t need this often.
+You also have passwordless sudo for installing packages with `apt`. You won’t need this often.
 
 ## Virtual Environments in Python
 
@@ -62,8 +60,6 @@ You can use the Jupyter GUI to switch between your environments. When you are on
 While possible, it is not simple to persist system installations across sessions (anything you install using sudo apt-get). You can check if a Conda package exists for your software. If there is a need for a package that must be installed with apt-get, please contact a server administrator. They will likely want to update the Docker image to include your required system package, which will then be available to all users.
 
 ## Virtual Environments in R
-
-This topic is a work in progress. I (Langdon) am currently testing workflows with `renv`. `renv` is installed by default in the RStudio image and seems to work well with zero configuration.
 
 [Introduction to renv](https://rstudio.github.io/renv/articles/renv.html)
 
@@ -141,24 +137,10 @@ You can use the graphic interface for Git that has been pre-installed to Jupyter
 * You should probably change the “simplestaging” value to “true” in the Git extension settings.
 
 # Appendix
-## Example Environment
-These are the commands I would use to create a basic, GPU-powered NLP environment called “spacy-cuda”. This is more-or-less equivalent to the base environment that is available without any configuration. Tested 07-10-2022.
-
-`conda create -n spacy-cuda ipykernel spacy`
-
-`conda activate spacy-cuda`
-
-`conda install pytorch cudatoolkit=11.6 -c pytorch -c conda-forge`
-
-`conda install cupy`
-
-`python -m spacy download en_core_web_trf`
-
-The logic here is basically to let PyTorch, through its pytorch conda channel, handle the extremely error-prone cudatoolkit installation. Only once cuda has been installed do we install cupy, which is a dependency of spacy-transformers. Then, we download a transformer-based spaCy model. spaCy will quietly use pip to install remaining dependencies, such as Huggingface Transformers.
 
 ## Running a Webapp from Jupyterhub
 Thanks to jupyter-server-proxy, you can run webapps from within JupyterHub. These webapps will be made available at `/user/USER_NAME/proxy/PORT_NUMBER/`
 
 For example, Streamlit will by default listen on port 8501. A user (USER_NAME) can access a running Streamlit app at
 
-`http://selnx-47ymrt3.vuds.vanderbilt.edu/user/USER_NAME/proxy/8501/`
+`https://jupyter.learlab.vanderbilt.edu/user/USER_NAME/proxy/8501/`
