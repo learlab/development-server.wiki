@@ -19,11 +19,11 @@ Anyone can create an account, but an admin will need to activate the account onc
 2. Click on 'sign up to create a new user'
 ![image](https://user-images.githubusercontent.com/82518780/217619513-0793440e-e470-441c-b65c-fc55c882faf2.png)
 3. Enter a username, email address, and password.
-4. Contact an administrator so they can approve your account. (This can also be done before creating the account)
+4. Contact an administrator so they can approve your account. Give them [this link](https://jupyter.learlab.vanderbilt.edu/hub/authorize) in case they have forgotten where to go.
 5. Go back to [https://jupyter.learlab.vanderbilt.edu/](https://jupyter.learlab.vanderbilt.edu/)
 6. Sign in
 
-Administrators can approve an account at the [/hub/authorize location](https://jupyter.learlab.vanderbilt.edu/hub/authorize)
+Administrators can approve an account at the [/hub/authorize location](https://jupyter.learlab.vanderbilt.edu/hub/authorize).
 
 ## Server Options (choosing an instance)
 * Standard - use this for JupyterLab.
