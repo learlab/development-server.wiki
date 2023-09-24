@@ -6,7 +6,7 @@ We have done our best to document all the commands we ran during deployment. The
 ## Frequently used commands and notes
 To apply changes to `/srv/jupyter/config.yaml`, you will need to run:
 
-`helm upgrade --cleanup-on-fail jhub jupyterhub/jupyterhub --values /srv/jupyter/config.yaml`
+`helm upgrade --cleanup-on-fail jhub jupyterhub/jupyterhub --values /srv/jupyter/config.yaml --namespace jhub`
 
 Add this flag to the above command if any private shared volumes (shared directories that specific users have access to) are in use:
 `--set-file hub.extraFiles.custom_pod_hook.stringData=/srv/jupyter/shared-private-volumes.py`
