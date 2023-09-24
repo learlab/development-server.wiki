@@ -6,8 +6,7 @@ We have done our best to document all the commands we ran during deployment. The
 ## Frequently used commands and notes
 To apply changes to `/srv/jupyter/config.yaml`, you will need to run:
 
-Note: This command manually sets the version to beta. Once there is a full release of helm chart 3.0, we can drop the version argument.
-`helm upgrade --cleanup-on-fail jhub jupyterhub/jupyterhub --values /srv/jupyter/config.yaml --version=3.0.0-beta.3`
+`helm upgrade --cleanup-on-fail jhub jupyterhub/jupyterhub --values /srv/jupyter/config.yaml`
 
 Add this flag to the above command if any private shared volumes (shared directories that specific users have access to) are in use:
 `--set-file hub.extraFiles.custom_pod_hook.stringData=/srv/jupyter/shared-private-volumes.py`
@@ -88,6 +87,8 @@ We had to install iscsi before it could be enabled:
 `microk8s enable community`
 
 `microk8s enable openebs`
+
+`microk8s enable registry:size=100Gi`
 
 ## Configure metallb with ingress service
 [Instructions](https://microk8s.io/docs/addon-metallb)
