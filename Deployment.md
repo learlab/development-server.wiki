@@ -1,7 +1,7 @@
 # Overview
 ![image](https://user-images.githubusercontent.com/55119338/218487882-3d7347cc-e891-423c-bd74-9db3e2dde19c.png)
 
-We have done our best to document all the commands we ran during deployment. The purpose of this document is mainly to assist with troubleshooting when something goes wrong with the server. Besides the following commands, the configuration files in this repository describe how our Jupyterhub was deployed.
+We have done our best to document all the commands we ran during deployment. The purpose of this document is mainly to assist with troubleshooting when something goes wrong with the server. Besides the following commands, you may also want to review the configuration files in this repository.
 
 ## Frequently used commands and notes
 To apply changes to `/srv/jupyter/config.yaml`, you will need to run:
@@ -22,6 +22,12 @@ Then, you probably need to run
 To update any other service's configuration file, you can run:
 
 `microk8s kubectl apply -f /srv/jupyter/SERVICE_NAME.yaml`
+
+## Nvidia Drivers
+
+Nvidia drivers are the most common cause of issues that require server maintenance. The first approach should be trying to resolve the issue using `apt` commands such as `sudo apt update`, `sudo apt upgradable`, `sudo apt upgrade`, `sudo apt --fix-broken install`. Restarting the server is required after any Nvidia driver changes.
+
+If `apt` is unable to upgrade or repair the Nvidia drivers and libraries appropriately, the next step is to remove all Nvidia drivers and packages and reinstall them following Nvidia's documentation. 
 
 # Log of commands used during initial deployment
 
