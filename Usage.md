@@ -8,8 +8,6 @@ Before proceeding, you might consider reading some advice for scientific computi
 ## Accessing the Server
 [https://jupyter.learlab.vanderbilt.edu/](https://jupyter.learlab.vanderbilt.edu/)
 
-SSH Access is provided for pre-approved users on Vanderbilt networks only. The IP address is `10.33.2.42`.
-
 ## Logging in to the Server
 
 Anyone can create an account, but an admin will need to activate the account once it has been created. Administrators can approve an account at the [/hub/authorize location](https://jupyter.learlab.vanderbilt.edu/hub/authorize)
