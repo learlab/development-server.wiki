@@ -59,6 +59,8 @@ While possible, it is not simple to persist system installations across sessions
 
 ## Virtual Environments in R
 
+Renv works seamlessly in most cases, but some packages have system-level dependencies that can cause issues in virtual environments. Please contact a server administrator if you run into issues with renv. 
+
 [Introduction to renv](https://rstudio.github.io/renv/articles/renv.html)
 
 ## Custom Python Modules/Scripts
