@@ -3,6 +3,9 @@
 
 We have done our best to document all the commands we ran during deployment. The purpose of this document is mainly to assist with troubleshooting when something goes wrong with the server. Besides the following commands, you may also want to review the configuration files in this repository.
 
+## SSH Access
+SSH Access is provided for pre-approved users on Vanderbilt networks only. The IP address is `10.33.2.42`.
+
 ## Frequently used commands and notes
 To apply changes to `/srv/jupyter/config.yaml`, you will need to run:
 
