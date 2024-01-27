@@ -49,6 +49,11 @@ Make sure secure boot is disabled.
 
 `sudo rm /swapfile`
 
+## Disable Unattended Upgrades
+
+Nvidia drivers are finicky and often require a reboot. Let's make sure nothing is updated without some supervision:
+`sudo dpkg-reconfigure unattended-upgrades`
+
 ## Follow NVIDIA's directions for CUDA installation.
 
 [NVIDIA's directions](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/) at time of deployment.
@@ -64,7 +69,6 @@ Add the following to PATH:
 We followed the [getting started](https://microk8s.io/docs/getting-started) guide.
 
 `sudo snap install microk8s --classic --channel=1.26`
-
 `sudo usermod -a -G microk8s $USER`
 
 `su $USER`
