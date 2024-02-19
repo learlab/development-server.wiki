@@ -77,34 +77,6 @@ Make sure to add that to **your** PATH:
 
 `sudo reboot`
 
-## Install helm
-`curl https://raw.githubusercontent.com/helm/helm/HEAD/scripts/get-helm-3 | bash`
-
-We also installed git:
-
-`sudo apt-get install git`
-
-## Install JupyterHub
-
-`helm repo add jupyterhub https://jupyterhub.github.io/helm-chart/`
-
-`helm repo update`
-
-We install with the following command:  
-
-`helm upgrade --cleanup-on-fail --install jhub jupyterhub/jupyterhub --namespace jhub --create-namespace --values config.yaml`
-
-Set jhub to be the default namespace for microk8s kubectl commands:  
-
-`microk8s kubectl config set-context microk8s --namespace jhub`
-
-## Configure Networking
-
-### Allow SSH
-`sudo ufw enable`  
-
-`sudo ufw allow 22`
-
 ## Install Github Cli
 
 ```
