@@ -77,31 +77,6 @@ Make sure to add that to **your** PATH:
 
 `sudo reboot`
 
-## Configure dynamic volume provisioning
-We had to install iscsi before it could be enabled:  
-
-`sudo apt install open-iscsi`
-
-`sudo systemctl enable iscsid.service`
-
-`microk8s enable community`
-
-`microk8s enable openebs`
-
-`microk8s enable registry:size=100Gi`
-
-## Configure metallb with ingress service
-[Instructions](https://microk8s.io/docs/addon-metallb)
-
-`microk8s enable metallb:10.0.0.100-10.0.0.200`
-
-## Configure Volume Claims
-`microk8s.kubectl apply -f /srv/jupyter/local-storage-dir.yaml`
-
-`microk8s.kubectl apply -f /srv/jupyter/active-projects.yaml`
-
-`microk8s.kubectl apply -f /srv/jupyter/project-archive.yaml`
-
 ## Install helm
 `curl https://raw.githubusercontent.com/helm/helm/HEAD/scripts/get-helm-3 | bash`
 
