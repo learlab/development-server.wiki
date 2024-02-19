@@ -5,32 +5,6 @@ We have done our best to document all the commands we ran during deployment. The
 ## SSH Access
 SSH Access is provided for pre-approved users on Vanderbilt networks only. The IP address is `10.33.2.13`.
 
-## Frequently used commands and notes
-To apply changes to `/srv/jupyter/config.yaml`, you will need to run:
-
-`helm upgrade --cleanup-on-fail jhub jupyterhub/jupyterhub --values /srv/jupyter/config.yaml --namespace jhub`
-
-Add this flag to the above command if any private shared volumes (shared directories that specific users have access to) are in use:
-`--set-file hub.extraFiles.custom_pod_hook.stringData=/srv/jupyter/shared-private-volumes.py`
-
-If you encounter the following:
-
-```Error: UPGRADE FAILED: Kubernetes cluster unreachable: Get "http://localhost:8080/version": dial tcp 127.0.0.1:8080: connect: connection refused```
-
-Then, you probably need to run
-
-`export KUBECONFIG=/srv/jupyter/.kube/config`
-
-To update any other service's configuration file, you can run:
-
-`microk8s kubectl apply -f /srv/jupyter/SERVICE_NAME.yaml`
-
-## Nvidia Drivers
-
-Nvidia drivers are the most common cause of issues that require server maintenance. The first approach should be trying to resolve the issue using `apt` commands such as `sudo apt update`, `sudo apt upgradable`, `sudo apt upgrade`, `sudo apt --fix-broken install`. Restarting the server is required after any Nvidia driver changes.
-
-If `apt` is unable to upgrade or repair the Nvidia drivers and libraries appropriately, the next step is to remove all Nvidia drivers and packages and reinstall them following Nvidia's documentation. 
-
 # Log of commands used during initial deployment
 
 ## Disable power management features and remove swapfile.  
@@ -57,6 +31,15 @@ Nvidia drivers are finicky and often require a reboot. Let's make sure nothing i
 
 [NVIDIA's directions](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/) at time of deployment.
 
+`sudo apt-get install linux-headers-$(uname -r)`
+
+```
+wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.1-1_all.deb
+sudo dpkg -i cuda-keyring_1.1-1_all.deb
+sudo apt-get updat
+esudo apt-get -y install cuda-toolkit-12-3
+```
+
 `sudo apt-get install -y nvidia-kernel-open-545`
 
 `sudo apt-get install -y cuda-drivers-545`
@@ -65,7 +48,7 @@ We installed the debian package over the network.
 
 Add the following to PATH:
 
-`export PATH=/usr/local/cuda-12.0/bin${PATH:+:${PATH}}`
+`export PATH=/usr/local/cuda-12.3/bin${PATH:+:${PATH}}`
 
 ## Install MicroK8s
 
