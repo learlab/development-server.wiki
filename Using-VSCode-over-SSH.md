@@ -1,5 +1,7 @@
 Some tasks are not a good fit for JupyterHub. Developers may require bare metal access to a GPU-accelerated machine. This is the case for work that involves building and running Docker containers (see [iTELL API](https://github.com/learlab/itell-api)). For these tasks, we have set up a remote development workflow using VS Code over SSH.
 
+Shared projects are stored in `/srv/repos/`. For example, `/srv/repos/itell-api/`.
+
 # Requirements
 
 * Make sure you can connect to Vanderbilt's VPN.
