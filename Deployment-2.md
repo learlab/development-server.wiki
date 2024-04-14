@@ -88,6 +88,10 @@ curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo 
 && sudo apt install gh -y
 ```
 
+## Install Docker
+
+Followed [instructions to install via Docker's apt repository](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository).
+
 # Appendix
 I ran the following command, which should permanently add the KUBECONFIG location to PATH for all users... (export is temporary)
 `echo "KUBECONFIG=/srv/jupyter/.kube/config">>/etc/environment`
