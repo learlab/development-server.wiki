@@ -1,0 +1,24 @@
+Some tasks are not a good fit for JupyterHub. Developers may require bare metal access to a GPU-accelerated machine. This is the case for work that involves building and running Docker containers (see [iTELL API](https://github.com/learlab/itell-api)). For these tasks, we have set up a remote development workflow using VS Code over SSH.
+
+# Requirements
+
+* Make sure you can connect to Vanderbilt's VPN.
+* Make sure your Vanderbilt account is authorized to login in to LEAR Lab Development Server 2 (10.33.2.13).
+
+## Setup
+
+* Connect to the Vanderbilt VPN and login to the server.
+* Connect to the Vanderbilt VPN from your client machine.
+* Verify that you can connect to the server from your client, e.g., by running `ssh VUNETID@10.33.2.13`
+* Make sure that your user is [a member of the Docker group](https://docs.docker.com/engine/install/linux-postinstall/). Run the following commands on the server:
+
+`sudo usermod -aG docker $USER`
+
+`newgrp docker`
+
+`docker run hello-world` (to verify that you can run a docker image without using `sudo`)
+
+* Install Remote SSH Extension in your client-side VS Code and [connect](https://code.visualstudio.com/docs/remote/ssh)
+
+## Additional setup
+* On the server, the instructions for setting up your Github account are the same as they are inside JupyterHub. [Instructions](https://github.com/learlab/itell-api)
