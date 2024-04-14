@@ -92,6 +92,19 @@ curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo 
 
 Followed [instructions to install via Docker's apt repository](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository).
 
+## Using VS Code with Remote SSH
+* Connect to the Vanderbilt VPN using your client
+* Verify that you have SSH access by running `ssh VUNETID@10.33.2.13` on your client
+* Make sure that your user is [a member of the Docker group](https://docs.docker.com/engine/install/linux-postinstall/). Run the following commands on the server:
+
+`sudo usermod -aG docker $USER`
+
+`newgrp docker`
+
+`docker run hello-world` (to verify that you can run a docker image without using `sudo`)
+
+* Install Remote SSH Extension in your client-side VS Code and [connect](https://code.visualstudio.com/docs/remote/ssh).
+
 # Appendix
 I ran the following command, which should permanently add the KUBECONFIG location to PATH for all users... (export is temporary)
 `echo "KUBECONFIG=/srv/jupyter/.kube/config">>/etc/environment`
