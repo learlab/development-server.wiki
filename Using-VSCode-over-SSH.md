@@ -9,9 +9,8 @@ Shared projects are stored in `/srv/repos/`. For example, `/srv/repos/itell-api/
 
 ## Setup
 
-* Connect to the Vanderbilt VPN and login to the server.
 * Connect to the Vanderbilt VPN from your client machine.
-* Verify that you can connect to the server from your client, e.g., by running `ssh VUNETID@10.33.2.13`
+* Verify that you can SSH into the server from your client, e.g., by running `ssh VUNETID@10.33.2.13`
 * Make sure that your user is [a member of the Docker group](https://docs.docker.com/engine/install/linux-postinstall/). Run the following commands on the server:
 
 `sudo usermod -aG docker $USER`
