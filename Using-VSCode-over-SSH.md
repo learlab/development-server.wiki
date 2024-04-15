@@ -2,6 +2,8 @@ Some tasks are not a good fit for JupyterHub. Developers may require bare metal 
 
 Shared projects are stored in `/srv/repos/`. For example, `/srv/repos/itell-api/`.
 
+NOTE: Please use JupyterHub unless there is a specific reason why JupyterHub does not work for
+
 # Requirements
 
 * Make sure you can connect to Vanderbilt's VPN.
