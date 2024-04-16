@@ -4,7 +4,7 @@ Shared projects are stored in `/srv/repos/`. For example, `/srv/repos/itell-api/
 
 NOTE: Please use JupyterHub unless there is a specific reason why JupyterHub does not work for
 
-# Requirements
+## Requirements
 
 * Make sure you can connect to Vanderbilt's VPN.
 * Make sure your Vanderbilt account is authorized to login in to LEAR Lab Development Server 2 (10.33.2.13).
@@ -13,6 +13,9 @@ NOTE: Please use JupyterHub unless there is a specific reason why JupyterHub doe
 
 * Connect to the Vanderbilt VPN from your client machine.
 * Verify that you can SSH into the server from your client, e.g., by running `ssh VUNETID@10.33.2.13`
+
+## Setup Docker
+The only anticipated reason to use VSCode over SSH in lieu of JupyterHub is for development work on Docker images. To run Dockers you will need to perform the following setup:
 * Make sure that your user is [a member of the Docker group](https://docs.docker.com/engine/install/linux-postinstall/). Run the following commands on the server:
 
 `sudo usermod -aG docker $USER`
@@ -23,5 +26,5 @@ NOTE: Please use JupyterHub unless there is a specific reason why JupyterHub doe
 
 * Install Remote SSH Extension in your client-side VS Code and [connect](https://code.visualstudio.com/docs/remote/ssh)
 
-## Additional setup
+## Setup Git
 * On the server, the instructions for setting up your Github account are the same as they are inside JupyterHub. [Instructions](https://github.com/learlab/itell-api)
