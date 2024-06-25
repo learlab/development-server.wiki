@@ -32,11 +32,12 @@ The only anticipated reason to use VSCode over SSH in lieu of JupyterHub is for 
 ## Devcontainers with GPU Access
 
 Some repositories include a devcontainer.json configuration file that builds a Docker container with GPU access. This configuration file defines a specific GPU (`gpu_device=0`). After starting a devcontainer, you can verify that it has GPU access by running `nvidia-smi` from within the VSCode terminal. There are two main reasons this command might fail:
+
 1. Someone else is using the GPU.
 2. VSCode failed to terminate a previous devcontainer. As a result, that devcontainer may still be occupying the GPU.
 
-To resolve the second issue, you can SSH into the server and run the following commands
-`docker ps`
-`docker stop [container_id]`
+To resolve the second issue, you can SSH into the server and run the following commands:  
+`docker ps`  
+`docker stop [container_id]`  
 
 Then, in VSCode, close the remote connection and reopen it to get a new devcontainer instance.
