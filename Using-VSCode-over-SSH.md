@@ -1,7 +1,5 @@
 Some tasks are not a good fit for JupyterHub. Developers may require bare metal access to a GPU-accelerated machine. This is the case for work that involves building and running Docker containers (see [iTELL API](https://github.com/learlab/itell-api)). For these tasks, we have set up a remote development workflow using VS Code over SSH.
 
-Shared projects are stored in `/srv/repos/`. For example, `/srv/repos/itell-api/`.
-
 NOTE: Please use JupyterHub unless there is a specific reason why JupyterHub does not work for your project.
 
 ## Requirements
@@ -40,4 +38,4 @@ To resolve the second issue, you can SSH into the server and run the following c
 `docker ps`  
 `docker stop [container_id]`  
 
-Then, in VSCode, close the remote connection and reopen it to get a new devcontainer instance.
+Then, in VSCode, use the "Reload Window" command and test GPU availability again.
