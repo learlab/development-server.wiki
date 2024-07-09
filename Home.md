@@ -7,7 +7,7 @@ We have prepared a guide to help you get started using the server: [How to use t
 
 We recommend you start by authenticating with your GitHub account and creating your first virtual environment. These setup steps will prepare you to make the most of our development environments!
 
-If you are a member of our lab, you can also ask questions on the [Slack channel](https://aloeinstitute.slack.com/archives/C04NT6BJDN0). If you weren't added to the Slack channel, ask someone to add you 😃.
+If you are a member of our lab, you can also ask questions on the [Slack channel](https://ai-aloeinstitute.slack.com/archives/C06HJ2UHFEW). If you weren't added to the Slack channel, ask someone to add you 😃.
 
 # External Resources
 ## [What are good enough practice in scientific computing?](http://swcarpentry.github.io/good-enough-practices-in-scientific-computing/)
