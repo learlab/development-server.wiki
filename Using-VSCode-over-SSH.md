@@ -39,3 +39,7 @@ To resolve the second issue, you can SSH into the server and run the following c
 `docker stop [container_id]`  
 
 Then, in VSCode, use the "Reload Window" command and test GPU availability again.
+
+### Command to inspect running containers
+
+`docker ps --format '{{.ID}}' | xargs docker inspect | jq '.[] | "Container ID: \(.Config.Hostname) -- GPU: \(.HostConfig.DeviceRequests | .[].DeviceIDs[0]) -- Directory: \(.Config.Labels."devcontainer.local_folder")"'`
