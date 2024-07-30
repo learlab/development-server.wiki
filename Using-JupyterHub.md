@@ -32,6 +32,12 @@ Administrators can approve an account at the [/hub/authorize location](https://j
     * There are 3 GPUs
     * If you try to use the GPU while all 3 are already in use, you will hit a resource allocation error. Get on [Slack](https://aloeinstitute.slack.com/archives/C04NT6BJDN0) to see if someone can free up a GPU for you.
 
+### Server Timeout
+
+You will be automatically logged out after 3 hours of inactivity.
+
+Every 10 minutes, JupyterHub will ping your notebooks to check their status. If they are not doing any work for 3 hours, JupyterHub will shut them down. Any objects stored in memory will be lost, so it is a good idea to save the output of any long-running processes to disk.
+
 ## Packages
 By default, packages will not persist across sessions. If you manually restart your jupyter instance or it stops for some other reason, your installed packages will be lost. See the environments section for details on creating a custom, persistent Conda environment.
 
