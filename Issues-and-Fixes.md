@@ -10,7 +10,10 @@ This can occur if `helm upgrade` has not been run for some time, and OpenEBS cer
 
 ## Remove and Reinstall CUDA Drivers
 
-Nvidia drivers and CUDA runtime should update automatically. If there are any issues, completely removing Nvidia packages and reinstalling them may help.
+Nvidia drivers are the most common cause of issues that require server maintenance. The first approach should be trying to resolve the issue using `apt` commands such as `sudo apt update`, `sudo apt upgradable`, `sudo apt upgrade`, `sudo apt --fix-broken install`. Restarting the server is required after any Nvidia driver changes.
+
+If `apt` is unable to upgrade or repair the Nvidia drivers and libraries appropriately, the next step is to remove all Nvidia drivers and packages and reinstall them following Nvidia's documentation. That will look something like the following:
+
 * `sudo apt-get --purge remove "*cublas*" "cuda*" "nsight*" "nvidia*"`
 * `sudo apt-get autoremove && sudo apt-get autoclean`
 * `wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.1-1_all.deb -O ~/cuda-keyring.deb`
