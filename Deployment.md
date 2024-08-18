@@ -26,12 +26,6 @@ To update any other service's configuration file, you can run:
 
 `microk8s kubectl apply -f /srv/jupyter/SERVICE_NAME.yaml`
 
-## Nvidia Drivers
-
-Nvidia drivers are the most common cause of issues that require server maintenance. The first approach should be trying to resolve the issue using `apt` commands such as `sudo apt update`, `sudo apt upgradable`, `sudo apt upgrade`, `sudo apt --fix-broken install`. Restarting the server is required after any Nvidia driver changes.
-
-If `apt` is unable to upgrade or repair the Nvidia drivers and libraries appropriately, the next step is to remove all Nvidia drivers and packages and reinstall them following Nvidia's documentation. 
-
 # Log of commands used during initial deployment
 
 ## Disable power management features and remove swapfile.  
