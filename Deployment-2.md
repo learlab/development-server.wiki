@@ -33,22 +33,18 @@ Nvidia drivers are finicky and often require a reboot. Let's make sure nothing i
 
 `sudo apt-get install linux-headers-$(uname -r)`
 
+We installed the debian package over the network:
+
 ```
 wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.1-1_all.deb
 sudo dpkg -i cuda-keyring_1.1-1_all.deb
-sudo apt-get updat
-esudo apt-get -y install cuda-toolkit-12-3
+sudo apt-get update
+sudo apt-get -y install cuda nvidia-container-toolkit
 ```
 
-`sudo apt-get install -y nvidia-kernel-open-545`
+Add the following to PATH (using the correct CUDA version):
 
-`sudo apt-get install -y cuda-drivers-545`
-
-We installed the debian package over the network.
-
-Add the following to PATH:
-
-`export PATH=/usr/local/cuda-12.3/bin${PATH:+:${PATH}}`
+`export PATH=/usr/local/cuda-12.6/bin${PATH:+:${PATH}}`
 
 ## Install MicroK8s
 
