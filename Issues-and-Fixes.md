@@ -20,3 +20,4 @@ If `apt` is unable to upgrade or repair the Nvidia drivers and libraries appropr
 * `sudo dpkg -i ~/cuda-keyring.deb`
 * `sudo apt-get update`
 * `sudo apt-get install cuda nvidia-container-toolkit`
+* `sudo reboot`
