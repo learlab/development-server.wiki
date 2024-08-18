@@ -13,3 +13,7 @@ This can occur if `helm upgrade` has not been run for some time, and OpenEBS cer
 Nvidia drivers and CUDA runtime should update automatically. If there are any issues, completely removing Nvidia packages and reinstalling them may help.
 * `sudo apt-get --purge remove "*cublas*" "cuda*" "nsight*" "nvidia*"`
 * `sudo apt-get autoremove && sudo apt-get autoclean`
+* `wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.1-1_all.deb -O ~/cuda-keyring.deb`
+* `sudo dpkg -i ~/cuda-keyring.deb`
+* `sudo apt-get update`
+* `sudo apt-get install cuda nvidia-container-toolkit`
