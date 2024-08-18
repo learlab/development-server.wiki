@@ -58,11 +58,11 @@ Nvidia drivers are finicky and often require a reboot. Let's make sure nothing i
 
 [NVIDIA's directions](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/) at time of deployment.
 
-We downloaded the Debian package locally and installed it.
+We installed the Debian packages over the network.
 
 Add the following to PATH:
 
-`export PATH=/usr/local/cuda-12.0/bin${PATH:+:${PATH}}`
+`export PATH=/usr/local/cuda-12.6/bin${PATH:+:${PATH}}`
 
 ## Install MicroK8s
 
