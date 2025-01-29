@@ -4,9 +4,13 @@ This page contains a log of technical issues with our JupyterHub deployment that
 ## x509 Error When Starting up a Server
 ![image](https://github.com/user-attachments/assets/736185da-8507-4526-8dc7-0d629275169d)
 
-This can occur if `helm upgrade` has not been run for some time, and OpenEBS certificates are allowed to expire. The solution is to restart the OpenEBS pods, which will force them to re-generate their certificates. [Source](https://openebs.io/docs/2.12.x/troubleshooting/volume-provisioning#admission-server-ca)
+### Caused by OpenEBS
+OpenEBS has its own certificates. These are automatically updated when `helm upgrade` is run, so this can happen if the certificates are allowed to expire. The solution is to restart the OpenEBS pods, which will force them to re-generate their certificates. [Source](https://openebs.io/docs/2.12.x/troubleshooting/volume-provisioning#admission-server-ca)
 
 `kubectl -n openebs get pods -o name | grep admission-server | xargs kubectl -n openebs delete`
+
+### Caused by Microk8s
+This can also occur if the `microk8s` certificates expire. These can be renewed with `sudo microk8s refresh-certs -e ca.crt`. This may require a reboot AND approximately 20 minutes for all the services to update. The certificates need to be manually renewed once a year.
 
 ## Remove and Reinstall CUDA Drivers
 
